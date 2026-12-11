@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payoneer FX and Withdrawal Fee Calculator | SellerFeeCalc</title>
+<meta name="description" content="Split the Payoneer withdrawal percentage, fixed fee and FX spread into separate line items.">
+<link rel="canonical" href="https://samcp16.github.io/seller-fee-calc/tools/payoneer-fx/">
+<link rel="stylesheet" href="../../assets/styles.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Payoneer FX and Withdrawal Fee Calculator",
+    "url": "https://samcp16.github.io/seller-fee-calc/tools/payoneer-fx/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Split the Payoneer withdrawal percentage, fixed fee and FX spread into separate line items.",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Payoneer FX and Withdrawal Fee Calculator",
+        "item": "https://samcp16.github.io/seller-fee-calc/tools/payoneer-fx/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body data-root="../../" data-tool="payoneer-fx">
+<header><div class="wrap" id="site-header"></div></header>
+<main class="wrap">
+<div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html">Tools</a> / Payoneer FX and Withdrawal Fee Calculator</div>
+<h1>Payoneer FX and Withdrawal Fee Calculator</h1>
+<p class="lede">Split the Payoneer withdrawal percentage, fixed fee and FX spread into separate line items.</p>
+<section class="calculator" aria-label="Calculator">
+<form id="calc-form">
+<div class="form-grid">
+<div class="field"><label for="f-amount">Amount to withdraw (USD)</label><input id="f-amount" type="number" data-field="amount" value="1000" step="0.01" min="0"></div>
+</div>
+<details class="overrides"><summary>Rate overrides (optional)</summary><p class="overrides-note">Leave blank to use the checked default. Overrides let you enter your live account rate without editing the site.</p><div class="form-grid"><div class="field"><label for="o-payoneer.withdrawRate">Withdrawal rate</label><input id="o-payoneer.withdrawRate" type="number" step="any" data-override="payoneer.withdrawRate" placeholder="use default"></div><div class="field"><label for="o-payoneer.fixedFee">Fixed fee</label><input id="o-payoneer.fixedFee" type="number" step="any" data-override="payoneer.fixedFee" placeholder="use default"></div><div class="field"><label for="o-payoneer.fxSpread">FX spread</label><input id="o-payoneer.fxSpread" type="number" step="any" data-override="payoneer.fxSpread" placeholder="use default"></div></div></details>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+</section>
+<h2>How this is calculated</h2>
+<pre>received = amount * (1 - withdrawRate) - fixedFee - amount * fxSpread
+effectiveRate = received / amount</pre>
+<p><strong>Worked example.</strong> $1,000 withdrawal with 0% percentage fee, $3.00 fixed fee and 0.5% spread → $992.00 received, effective rate 0.9920.</p>
+<h2>Assumptions and rate sources</h2>
+<p>Rates marked “Checked 2026-12-10” link to the official page used for the check. Items marked “Verify current rate” are editable values, not verified facts.</p>
+<ul class="source-list">
+<li><a href="https://www.payoneer.com/pricing/">Payoneer pricing</a> <span class="badge warn">Verify current rate</span></li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li>The FX spread is not the same as the withdrawal fee.</li><li>The fixed fee is charged per withdrawal, so small withdrawals cost proportionally more.</li><li>A quoted mid-market rate is not the rate you actually receive.</li><li>Bank-side receiving charges are not included.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3 class="faq-q">What is FX spread?</h3><p class="faq-a">The difference between the mid-market exchange rate and the rate applied to your conversion. It is shown separately here.</p></div><div class="faq-item"><h3 class="faq-q">Why is the effective rate lower than the quoted rate?</h3><p class="faq-a">Because the fixed fee and percentage fees reduce the amount received.</p></div><div class="faq-item"><h3 class="faq-q">Are these rates current?</h3><p class="faq-a">They are illustrative and editable. Check your own Payoneer pricing page before making decisions.</p></div><div class="faq-item"><h3 class="faq-q">Does this include bank fees?</h3><p class="faq-a">No. Receiving bank charges are outside this calculation.</p></div>
+<h2>Related calculators</h2>
+<p><a href="../kdp-tax-withholding/index.html">KDP Tax Withholding Calculator</a> · <a href="../pricing-margin/index.html">Product Pricing Calculator</a></p>
+</main>
+<footer><div class="wrap" id="site-footer"></div></footer>
+<script src="../../assets/rates.js"></script>
+<script src="../../assets/common.js"></script>
+</body>
+</html>

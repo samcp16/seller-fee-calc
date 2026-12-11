@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon KDP Royalty Calculator for Paperbacks | SellerFeeCalc</title>
+<meta name="description" content="Calculate paperback royalty after printing cost and withholding tax, with the 8.5×8.5 large trim rule applied.">
+<link rel="canonical" href="https://samcp16.github.io/seller-fee-calc/tools/kdp-royalty/">
+<link rel="stylesheet" href="../../assets/styles.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Amazon KDP Royalty Calculator for Paperbacks",
+    "url": "https://samcp16.github.io/seller-fee-calc/tools/kdp-royalty/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Calculate paperback royalty after printing cost and withholding tax, with the 8.5×8.5 large trim rule applied.",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Amazon KDP Royalty Calculator for Paperbacks",
+        "item": "https://samcp16.github.io/seller-fee-calc/tools/kdp-royalty/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body data-root="../../" data-tool="kdp-royalty">
+<header><div class="wrap" id="site-header"></div></header>
+<main class="wrap">
+<div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html">Tools</a> / Amazon KDP Royalty Calculator for Paperbacks</div>
+<h1>Amazon KDP Royalty Calculator for Paperbacks</h1>
+<p class="lede">Calculate paperback royalty after printing cost and withholding tax, with the 8.5×8.5 large trim rule applied.</p>
+<section class="calculator" aria-label="Calculator">
+<form id="calc-form">
+<div class="form-grid">
+<div class="field"><label for="f-price">List price (USD)</label><input id="f-price" type="number" data-field="price" value="9.99" step="0.01" min="0"></div>
+<div class="field"><label for="f-pages">Page count</label><input id="f-pages" type="number" data-field="pages" value="86" min="1"></div>
+<div class="field"><label for="f-taxRate">Withholding rate (0.30 = 30%)</label><input id="f-taxRate" type="number" data-field="taxRate" value="0.30" step="0.01" min="0" max="1"></div>
+<div class="field"><label for="f-targetMonthly">Target monthly income (optional)</label><input id="f-targetMonthly" type="number" data-field="targetMonthly" value="" step="0.01" min="0"></div>
+<div class="field"><label for="f-trim">Trim size</label><select id="f-trim" data-field="trim"><option value="large">8.5×8.5 (large trim)</option><option value="regular">6×9 (regular trim)</option></select></div>
+</div>
+<details class="overrides"><summary>Rate overrides (optional)</summary><p class="overrides-note">Leave blank to use the checked default. Overrides let you enter your live account rate without editing the site.</p><div class="form-grid"><div class="field"><label for="o-kdp.threshold">Royalty threshold</label><input id="o-kdp.threshold" type="number" step="any" data-override="kdp.threshold" placeholder="use default"></div><div class="field"><label for="o-kdp.printLargeFlat">Large flat print cost</label><input id="o-kdp.printLargeFlat" type="number" step="any" data-override="kdp.printLargeFlat" placeholder="use default"></div></div></details>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+</section>
+<h2>How this is calculated</h2>
+<pre>rate = price &gt;= 9.99 ? 0.60 : 0.50
+printCost = pages &lt;= 110 ? (large ? 2.84 : 2.30)
+                         : 1.00 + pages * (large ? 0.017 : 0.012)
+royalty = rate * price - printCost
+net = royalty * (1 - withholdingRate)</pre>
+<p><strong>Worked example.</strong> 8.5×8.5 large trim, 86 pages, $9.99, 30% withholding: rate 60%, printing $2.84, royalty $3.154, net $2.21. At $7.99 the rate drops to 50% and net is $0.81. At 111 pages the printing cost moves to $2.887 (1.00 + 111 × 0.017).</p>
+<h2>Assumptions and rate sources</h2>
+<p>Rates marked “Checked 2026-12-10” link to the official page used for the check. Items marked “Verify current rate” are editable values, not verified facts.</p>
+<ul class="source-list">
+<li><a href="https://kdp.amazon.com/en_US/help/topic/G201834330">Paperback Royalty — Amazon KDP</a> <span class="badge">Checked 2026-12-10</span></li>
+<li><a href="https://kdp.amazon.com/en_US/help/topic/G201834340">Paperback Printing Cost — Amazon KDP</a> <span class="badge">Checked 2026-12-10</span></li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-w-8ben">About Form W-8BEN — IRS</a> <span class="badge">Checked 2026-12-10</span></li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li>Treating 8.5×8.5 as regular trim: the flat printing cost is $2.84, not $2.30.</li><li>Pricing at $9.98: one cent below the threshold costs 10 percentage points of royalty.</li><li>Forgetting withholding: a non-US author with no treaty keeps only 70% of the royalty.</li><li>Assuming Expanded Distribution pays 60%: that channel uses 40%.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3 class="faq-q">Why does $9.99 beat $9.98?</h3><p class="faq-a">Amazon.com sets the 60% tier at $9.99 and above. At $9.98 the royalty rate is 50%, so the extra cent usually increases net income despite the higher price.</p></div><div class="faq-item"><h3 class="faq-q">Does trim size change my printing cost?</h3><p class="faq-a">Yes. In the flat tier large trim black ink costs $2.84 versus $2.30 for regular trim. Above the tier the per-page rate is $0.017 versus $0.012.</p></div><div class="faq-item"><h3 class="faq-q">What withholding rate should I use?</h3><p class="faq-a">Use 30% if your tax residence has no US treaty, for example Macau or Hong Kong. Treaty rates require a valid W-8BEN and vary by country.</p></div><div class="faq-item"><h3 class="faq-q">Does discounting change the royalty?</h3><p class="faq-a">No. KDP calculates royalty from your list price, not a promotional discounted price.</p></div>
+<h2>Related calculators</h2>
+<p><a href="../kdp-tax-withholding/index.html">KDP Tax Withholding Calculator</a> · <a href="../pricing-margin/index.html">Product Pricing Calculator</a></p>
+</main>
+<footer><div class="wrap" id="site-footer"></div></footer>
+<script src="../../assets/rates.js"></script>
+<script src="../../assets/common.js"></script>
+</body>
+</html>

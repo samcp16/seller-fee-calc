@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samcp16.github.io/seller-fee-calc/sitemap.xml

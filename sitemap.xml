@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://samcp16.github.io/seller-fee-calc/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/kdp-royalty/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/kdp-tax-withholding/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/etsy-fee/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/ebay-fee/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/amazon-fba-fee/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/payoneer-fx/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/pod-margin/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/pricing-margin/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/break-even-ads/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/tools/sales-tax-vat/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/about/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/contact/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://samcp16.github.io/seller-fee-calc/privacy/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+</urlset>

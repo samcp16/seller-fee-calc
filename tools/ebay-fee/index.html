@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eBay Final Value Fee Calculator | SellerFeeCalc</title>
+<meta name="description" content="Separate eBay final value percentage fees from per-order and insertion fees.">
+<link rel="canonical" href="https://samcp16.github.io/seller-fee-calc/tools/ebay-fee/">
+<link rel="stylesheet" href="../../assets/styles.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "eBay Final Value Fee Calculator",
+    "url": "https://samcp16.github.io/seller-fee-calc/tools/ebay-fee/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Separate eBay final value percentage fees from per-order and insertion fees.",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "eBay Final Value Fee Calculator",
+        "item": "https://samcp16.github.io/seller-fee-calc/tools/ebay-fee/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body data-root="../../" data-tool="ebay-fee">
+<header><div class="wrap" id="site-header"></div></header>
+<main class="wrap">
+<div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html">Tools</a> / eBay Final Value Fee Calculator</div>
+<h1>eBay Final Value Fee Calculator</h1>
+<p class="lede">Separate eBay final value percentage fees from per-order and insertion fees.</p>
+<section class="calculator" aria-label="Calculator">
+<form id="calc-form">
+<div class="form-grid">
+<div class="field"><label for="f-price">Sale price (USD)</label><input id="f-price" type="number" data-field="price" value="49.99" step="0.01" min="0"></div>
+<div class="field"><label for="f-shipping">Shipping charged (USD)</label><input id="f-shipping" type="number" data-field="shipping" value="8.00" step="0.01" min="0"></div>
+<div class="field checkbox"><input type="checkbox" id="f-international" data-field="international"><label for="f-international">International sale</label></div>
+</div>
+<details class="overrides"><summary>Rate overrides (optional)</summary><p class="overrides-note">Leave blank to use the checked default. Overrides let you enter your live account rate without editing the site.</p><div class="form-grid"><div class="field"><label for="o-ebay.fvRateGeneral">Final value rate</label><input id="o-ebay.fvRateGeneral" type="number" step="any" data-override="ebay.fvRateGeneral" placeholder="use default"></div><div class="field"><label for="o-ebay.perOrderFee">Per-order fee</label><input id="o-ebay.perOrderFee" type="number" step="any" data-override="ebay.perOrderFee" placeholder="use default"></div><div class="field"><label for="o-ebay.insertFee">Insertion fee</label><input id="o-ebay.insertFee" type="number" step="any" data-override="ebay.insertFee" placeholder="use default"></div></div></details>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+</section>
+<h2>How this is calculated</h2>
+<pre>finalValue = price * fvRate
+fees = finalValue + perOrderFee + insertionFee
+     + (international ? price * internationalRate : 0)
+net = price - shipping - fees</pre>
+<p><strong>Worked example.</strong> $49.99 item with $8.00 shipping at the illustrative 13.45% rate: final value $6.72, per-order $0.30, insertion $0.35, net $34.62.</p>
+<h2>Assumptions and rate sources</h2>
+<p>Rates marked “Checked 2026-12-10” link to the official page used for the check. Items marked “Verify current rate” are editable values, not verified facts.</p>
+<ul class="source-list">
+<li><a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees">Selling fees — eBay</a> <span class="badge warn">Verify current rate</span></li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li>Final value rates differ by category; the value here is illustrative and editable.</li><li>Per-order and insertion fees are fixed amounts, not percentages.</li><li>Shipping you charge can be included in the fee base depending on category rules.</li><li>International fees are separate from the final value fee.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3 class="faq-q">Is the final value fee a single rate?</h3><p class="faq-a">No. eBay publishes category-specific tables. Use the override field to enter your category rate.</p></div><div class="faq-item"><h3 class="faq-q">Do I pay insertion fees on every listing?</h3><p class="faq-a">It depends on your store subscription and listing allowances. Check your account.</p></div><div class="faq-item"><h3 class="faq-q">Is shipping included in the fee base?</h3><p class="faq-a">Often yes for the final value fee. Verify against your category rules.</p></div><div class="faq-item"><h3 class="faq-q">Why is this marked unverified?</h3><p class="faq-a">Because the exact rate depends on category and account, this tool marks the default as editable instead of presenting it as fact.</p></div>
+<h2>Related calculators</h2>
+<p><a href="../etsy-fee/index.html">Etsy Fee Calculator</a> · <a href="../pod-margin/index.html">Print on Demand Margin Calculator</a> · <a href="../amazon-fba-fee/index.html">Amazon FBA Fee Calculator</a></p>
+</main>
+<footer><div class="wrap" id="site-footer"></div></footer>
+<script src="../../assets/rates.js"></script>
+<script src="../../assets/common.js"></script>
+</body>
+</html>
