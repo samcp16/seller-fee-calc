@@ -61,6 +61,20 @@
       var label = ["About", "Contact", "Privacy"][index];
       links.appendChild(element("a", { href: href(path), text: label }));
     });
+    links.appendChild(document.createTextNode(" · "));
+    links.appendChild(element("a", {
+      href: "https://solo-ai-ops-nicwxf.subscribepage.io",
+      target: "_blank",
+      rel: "noopener noreferrer",
+      text: "Free Solo AI Ops Sampler"
+    }));
+    links.appendChild(document.createTextNode(" · "));
+    links.appendChild(element("a", {
+      href: "https://samcp16.github.io/lny-2027-kit/",
+      target: "_blank",
+      rel: "noopener noreferrer",
+      text: "2027 Lunar New Year Brand Kit"
+    }));
     slot.appendChild(links);
   }
 
