@@ -52,8 +52,7 @@
     if (!slot) return;
     var year = new Date().getFullYear();
     slot.appendChild(element("p", {
-      text: "© " + year + " " + api.SITE.name + ". Rates checked " + api.SITE.checked +
-            ". Tools are estimates, not tax or accounting advice."
+      text: "© " + year + " " + api.SITE.name + ". See each calculator for its rate sources and assumptions."
     }));
     var links = element("p", { class: "footer-links" });
     ["about/index.html", "contact/index.html", "privacy/index.html"].forEach(function (path, index) {
@@ -110,7 +109,8 @@
 
     function run() {
       var collected = collectFields(form);
-      var result = calculator(collected.values, collected.overrides);
+      var invalid = form.querySelector("input:invalid, select:invalid");
+      var result = invalid ? { ok: false, error: invalid.validationMessage } : calculator(collected.values, collected.overrides);
       output.textContent = "";
       if (!result.ok) {
         output.appendChild(element("p", { class: "result-error", role: "alert", text: result.error }));
@@ -121,7 +121,9 @@
       copy.addEventListener("click", function () {
         var text = result.rows.map(function (row) { return row.label + ": " + row.value; }).join("\n");
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { copy.textContent = "Copied"; });
+          navigator.clipboard.writeText(text).then(function () { copy.textContent = "Copied"; }, function () {
+            copy.textContent = "Copy unavailable";
+          });
         } else {
           copy.textContent = "Copy unavailable";
         }
@@ -129,39 +131,13 @@
       output.appendChild(copy);
     }
 
+    form.addEventListener("submit", function (event) { event.preventDefault(); run(); });
     form.addEventListener("input", run);
     form.addEventListener("change", run);
     run();
   }
 
-  function injectFaqJsonLd() {
-    var items = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
-    if (!items.length) return;
-    var main = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: items.map(function (item) {
-        var question = item.querySelector(".faq-q");
-        var answer = item.querySelector(".faq-a");
-        return {
-          "@type": "Question",
-          name: question ? question.textContent.trim() : "",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: answer ? answer.textContent.trim() : ""
-          }
-        };
-      })
-    };
-    var script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(main, null, 2);
-    script.dataset.generated = "faq";
-    document.head.appendChild(script);
-  }
-
   buildHeader();
   buildFooter();
   mountCalculator();
-  injectFaqJsonLd();
 })();

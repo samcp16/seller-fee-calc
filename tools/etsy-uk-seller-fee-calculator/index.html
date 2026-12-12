@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy UK Seller Fee Calculator | SellerFeeCalc</title>
+<meta name="description" content="Calculate what you keep in pounds after Etsy Payments, the UK regulatory fee, postage and any VAT billed on fees.">
+<link rel="canonical" href="https://samcp16.github.io/seller-fee-calc/tools/etsy-uk-seller-fee-calculator/">
+<link rel="stylesheet" href="../../assets/styles.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Etsy UK Seller Fee Calculator",
+    "url": "https://samcp16.github.io/seller-fee-calc/tools/etsy-uk-seller-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Calculate what you keep in pounds after Etsy Payments, the UK regulatory fee, postage and any VAT billed on fees.",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "GBP"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Tools",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Etsy UK Seller Fee Calculator",
+        "item": "https://samcp16.github.io/seller-fee-calc/tools/etsy-uk-seller-fee-calculator/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body data-root="../../" data-tool="etsy-uk-seller-fee-calculator">
+<header><div class="wrap" id="site-header"></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Tools</a> / <span aria-current="page">Etsy UK Seller Fee Calculator</span></nav>
+<h1>Etsy UK Seller Fee Calculator</h1>
+<p class="lede">Calculate what you keep in pounds after Etsy Payments, the UK regulatory fee, postage and any VAT billed on fees. Free to use.</p>
+<a class="action" href="#calc-form">Calculate my Etsy UK profit</a>
+<section class="calculator" aria-label="Calculator">
+<form id="calc-form">
+<div class="form-grid">
+<div class="field"><label for="f-price">Item price (GBP)</label><input id="f-price" data-field="price" type="number" value="25" step="0.01" min="0" required></div>
+<div class="field"><label for="f-shipping">Shipping charged (GBP)</label><input id="f-shipping" data-field="shipping" type="number" value="3" step="0.01" min="0" required></div>
+<div class="field"><label for="f-postage">Actual postage (GBP)</label><input id="f-postage" data-field="postage" type="number" value="3" step="0.01" min="0" required></div>
+<div class="field"><label for="f-cogs">Item cost (GBP)</label><input id="f-cogs" data-field="cogs" type="number" value="7" step="0.01" min="0" required></div><div class="field"><label for="f-buyerTax">Additional tax collected by Etsy (GBP)</label><input id="f-buyerTax" data-field="buyerTax" type="number" value="0" step="0.01" min="0" required></div><div class="field"><label for="f-ads">Etsy Offsite Ads</label><select id="f-ads" data-field="ads"><option value="none">No attributed sale</option><option value="standard">15% attributed sale</option><option value="discounted">12% attributed sale</option></select></div><div class="field"><label for="f-vat">VAT added to seller fees (%)</label><input id="f-vat" data-field="vat" type="number" value="20" step="0.01" min="0" max="100" required></div>
+</div>
+<details class="overrides"><summary>Adjust fee assumptions</summary><div class="form-grid"><div class="field"><label for="o-etsyUk.listingGbp">Your converted listing fee (GBP)</label><input id="o-etsyUk.listingGbp" type="number" min="0" step="any" data-override="etsyUk.listingGbp" placeholder="0.15"></div>
+<div class="field"><label for="o-etsyUk.adsCapGbp">Your converted Offsite Ads cap (GBP)</label><input id="o-etsyUk.adsCapGbp" type="number" min="0" step="any" data-override="etsyUk.adsCapGbp" placeholder="75"></div></div></details>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+</section>
+<h2>A £28 order with VAT on fees</h2>
+<p><strong>Worked example.</strong> Sell for £25 plus £3 postage, pay £3 to ship and spend £7 on the item. A £0.15 listing, £1.82 transaction fee, £1.32 payment fee and £0.13 regulatory fee total £3.42. With 20% VAT on those fees (£0.68) and no ads, estimated profit is £13.90.</p>
+<p>For one item sold from a UK payment account, 6.5% applies to the item and postage and the 0.48% regulatory fee uses that same base. UK Etsy Payments is 4% plus £0.20 and includes additional buyer tax in its base. Include gift wrap in the item price. Etsy converts the US$0.20 listing and US$100 Offsite Ads cap to GBP. Enter the converted amounts from your statement or FX quote. The VAT input models a uniform rate on these fees. Use the VAT actually billed to you. Listing-currency conversion fees and VAT owed on your own sales are outside this estimate.</p>
+<h2>Assumptions and rate sources</h2>
+<ul class="source-list">
+<li><a href="https://www.etsy.com/uk/legal/fees/">UK fee policy and USD listing amount</a> <span class="badge">Editable estimate · checked 2026-12-12</span></li>
+<li><a href="https://www.etsy.com/uk/legal/etsy-payments/">UK Etsy Payments</a> <span class="badge">Checked 2026-12-12</span></li>
+<li><a href="https://help.etsy.com/hc/en-gb/articles/1500011073202">UK regulatory rate</a> <span class="badge">Checked 2026-12-12</span></li>
+</ul>
+<h2>Related calculators</h2>
+<p><a href="../etsy-fee/index.html">Estimate US Etsy fees</a> · <a href="../ebay-uk-seller-fee-calculator/index.html">Calculate eBay UK fees</a> · <a href="../sales-tax-vat/index.html">Calculate VAT-inclusive pricing</a></p>
+</main>
+<footer><div class="wrap" id="site-footer"></div></footer>
+<script src="../../assets/rates.js"></script>
+<script src="../../assets/common.js"></script>
+</body>
+</html>

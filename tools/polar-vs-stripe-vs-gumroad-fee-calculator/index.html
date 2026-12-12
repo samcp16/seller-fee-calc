@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar vs Stripe vs Gumroad Fee Calculator | SellerFeeCalc</title>
+<meta name="description" content="See how much you keep from a one-time digital sale on Polar, Stripe Payments or Gumroad.">
+<link rel="canonical" href="https://samcp16.github.io/seller-fee-calc/tools/polar-vs-stripe-vs-gumroad-fee-calculator/">
+<link rel="stylesheet" href="../../assets/styles.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Polar vs Stripe vs Gumroad Fee Calculator",
+    "url": "https://samcp16.github.io/seller-fee-calc/tools/polar-vs-stripe-vs-gumroad-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "See how much you keep from a one-time digital sale on Polar, Stripe Payments or Gumroad.",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Tools",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Polar vs Stripe vs Gumroad Fee Calculator",
+        "item": "https://samcp16.github.io/seller-fee-calc/tools/polar-vs-stripe-vs-gumroad-fee-calculator/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body data-root="../../" data-tool="polar-vs-stripe-vs-gumroad-fee-calculator">
+<header><div class="wrap" id="site-header"></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Tools</a> / <span aria-current="page">Polar vs Stripe vs Gumroad Fee Calculator</span></nav>
+<h1>Polar vs Stripe vs Gumroad Fee Calculator</h1>
+<p class="lede">See how much you keep from a one-time digital sale on Polar, Stripe Payments or Gumroad. Free to use.</p>
+<a class="action" href="#calc-form">Compare checkout fees</a>
+<section class="calculator" aria-label="Calculator">
+<form id="calc-form">
+<div class="form-grid">
+<div class="field"><label for="f-price">Digital sale price (USD)</label><input id="f-price" data-field="price" type="number" value="30" step="0.01" min="0" required></div><div class="field"><label for="f-polar">Polar plan</label><select id="f-polar" data-field="polar"><option value="starter">Starter</option><option value="early">Early Member</option></select></div><div class="field"><label for="f-gumroad">Gumroad sale</label><select id="f-gumroad" data-field="gumroad"><option value="direct">Direct card sale</option><option value="discover">Discover marketplace</option><option value="discount">Eligible discounted direct card sale</option></select></div><div class="field checkbox"><input id="f-international" data-field="international" type="checkbox"><label for="f-international">Non-US card (Polar and Stripe surcharge)</label></div>
+</div>
+<details class="overrides"><summary>Adjust fee assumptions</summary><div class="form-grid"><div class="field"><label for="o-digital.polar">Polar Starter rate (decimal)</label><input id="o-digital.polar" type="number" min="0" step="any" data-override="digital.polar" placeholder="0.05"></div>
+<div class="field"><label for="o-digital.polarFixed">Polar Starter fixed fee (USD)</label><input id="o-digital.polarFixed" type="number" min="0" step="any" data-override="digital.polarFixed" placeholder="0.5"></div>
+<div class="field"><label for="o-digital.stripe">Stripe domestic rate (decimal)</label><input id="o-digital.stripe" type="number" min="0" step="any" data-override="digital.stripe" placeholder="0.029"></div>
+<div class="field"><label for="o-digital.stripeFixed">Stripe fixed fee (USD)</label><input id="o-digital.stripeFixed" type="number" min="0" step="any" data-override="digital.stripeFixed" placeholder="0.3"></div>
+<div class="field"><label for="o-digital.gumroad">Gumroad direct platform rate (decimal)</label><input id="o-digital.gumroad" type="number" min="0" step="any" data-override="digital.gumroad" placeholder="0.1"></div>
+<div class="field"><label for="o-digital.gumroadFixed">Gumroad direct fixed platform fee (USD)</label><input id="o-digital.gumroadFixed" type="number" min="0" step="any" data-override="digital.gumroadFixed" placeholder="0.5"></div>
+<div class="field"><label for="o-digital.gumroadCard">Gumroad direct card rate (decimal)</label><input id="o-digital.gumroadCard" type="number" min="0" step="any" data-override="digital.gumroadCard" placeholder="0.029"></div>
+<div class="field"><label for="o-digital.gumroadCardFixed">Gumroad direct fixed card fee (USD)</label><input id="o-digital.gumroadCardFixed" type="number" min="0" step="any" data-override="digital.gumroadCardFixed" placeholder="0.3"></div></div></details>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+</section>
+<h2>What each checkout keeps on a $30 sale</h2>
+<p><strong>Worked example.</strong> A $30 domestic card sale leaves $28.00 on Polar Starter, $28.83 on Stripe Payments and $25.33 on Gumroad direct. Gumroad takes $3.50 in platform fees plus $1.17 for processing. If Gumroad brings the buyer through Discover, the 30% fee includes processing and leaves $21.00.</p>
+<p>This estimates checkout costs on a USD sale with no sales tax, FX, subscription, payout or dispute charges. Polar Starter is 5% + $0.50 and Early Member is 4% + $0.40. US Stripe Payments is 2.9% + $0.30. Polar and Gumroad act as merchant of record here. Standard Stripe Payments leaves tax collection and remittance with the seller. Gumroad?s 5% direct platform tier begins on eligible new sales after $20,000 in paid sales that month. Check your fee schedule for custom terms.</p>
+<h2>Assumptions and rate sources</h2>
+<ul class="source-list">
+<li><a href="https://polar.sh/resources/pricing">Polar plans and international surcharge</a> <span class="badge">Checked 2026-12-12</span></li>
+<li><a href="https://stripe.com/payments/pricing">Stripe US card fees</a> <span class="badge">Checked 2026-12-12</span></li>
+<li><a href="https://gumroad.com/help/article/66-gumroads-fees">Gumroad direct, discounted and Discover terms</a> <span class="badge">Checked 2026-12-12</span></li>
+</ul>
+<h2>Related calculators</h2>
+<p><a href="../pricing-margin/index.html">Set a price for your target margin</a> · <a href="../payoneer-fx/index.html">Estimate payout conversion costs</a></p>
+</main>
+<footer><div class="wrap" id="site-footer"></div></footer>
+<script src="../../assets/rates.js"></script>
+<script src="../../assets/common.js"></script>
+</body>
+</html>

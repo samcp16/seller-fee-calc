@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eBay UK Seller Fee Calculator | SellerFeeCalc</title>
+<meta name="description" content="Estimate profit in pounds for a UK business listing or an eligible private sale.">
+<link rel="canonical" href="https://samcp16.github.io/seller-fee-calc/tools/ebay-uk-seller-fee-calculator/">
+<link rel="stylesheet" href="../../assets/styles.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "eBay UK Seller Fee Calculator",
+    "url": "https://samcp16.github.io/seller-fee-calc/tools/ebay-uk-seller-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Estimate profit in pounds for a UK business listing or an eligible private sale.",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "GBP"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Tools",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "eBay UK Seller Fee Calculator",
+        "item": "https://samcp16.github.io/seller-fee-calc/tools/ebay-uk-seller-fee-calculator/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body data-root="../../" data-tool="ebay-uk-seller-fee-calculator">
+<header><div class="wrap" id="site-header"></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Tools</a> / <span aria-current="page">eBay UK Seller Fee Calculator</span></nav>
+<h1>eBay UK Seller Fee Calculator</h1>
+<p class="lede">Estimate profit in pounds for a UK business listing or an eligible private sale. Free to use.</p>
+<a class="action" href="#calc-form">Calculate my eBay UK profit</a>
+<section class="calculator" aria-label="Calculator">
+<form id="calc-form">
+<div class="form-grid">
+<div class="field"><label for="f-price">Item price (GBP)</label><input id="f-price" data-field="price" type="number" value="25" step="0.01" min="0" required></div>
+<div class="field"><label for="f-shipping">Shipping charged (GBP)</label><input id="f-shipping" data-field="shipping" type="number" value="3" step="0.01" min="0" required></div>
+<div class="field"><label for="f-postage">Actual postage (GBP)</label><input id="f-postage" data-field="postage" type="number" value="3" step="0.01" min="0" required></div>
+<div class="field"><label for="f-cogs">Item cost (GBP)</label><input id="f-cogs" data-field="cogs" type="number" value="7" step="0.01" min="0" required></div><div class="field"><label for="f-seller">Seller account</label><select id="f-seller" data-field="seller"><option value="business">Business · Books example</option><option value="private">Private · eligible domestic sale</option></select></div><div class="field"><label for="f-buyerTax">Additional buyer tax in fee base (GBP)</label><input id="f-buyerTax" data-field="buyerTax" type="number" value="0" step="0.01" min="0" required></div><div class="field checkbox"><input id="f-insertion" data-field="insertion" type="checkbox"><label for="f-insertion">Include business listing fee (no Shop)</label></div><div class="field"><label for="f-vat">VAT added to seller fees (%)</label><input id="f-vat" data-field="vat" type="number" value="20" step="0.01" min="0" max="100" required></div>
+</div>
+<details class="overrides"><summary>Adjust fee assumptions</summary><div class="form-grid"><div class="field"><label for="o-ebayUk.category">Your category rate (decimal)</label><input id="o-ebayUk.category" type="number" min="0" step="any" data-override="ebayUk.category" placeholder="0.099"></div>
+<div class="field"><label for="o-ebayOrder.small">Your fee for orders up to £10 (GBP)</label><input id="o-ebayOrder.small" type="number" min="0" step="any" data-override="ebayOrder.small" placeholder="0.3"></div>
+<div class="field"><label for="o-ebayUk.listing">Your listing fee (GBP)</label><input id="o-ebayUk.listing" type="number" min="0" step="any" data-override="ebayUk.listing" placeholder="0.3"></div></div></details>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+</section>
+<h2>What changes between private and business selling</h2>
+<p><strong>Worked example.</strong> A £25 book with £3 postage charged, £3 postage cost and £7 item cost leaves £18.00 on an eligible private sale. A business sale at the same price incurs £3.17 final value and order fees plus £0.10 regulatory fees. At 20% VAT on fees, with no listing charge, estimated profit is £14.08.</p>
+<p>Private mode covers eligible domestic UK sales outside vehicle categories and excludes optional upgrades. Business mode defaults to Books, Comics &amp; Magazines at 9.9% plus 30p through £10 or 40p above £10, and a 0.35% regulatory charge. The business fee base includes buyer postage and any additional buyer tax entered. Use overrides for a different single-rate category or a reduced low-order fee. Categories with bands, listing upgrades, international sales and performance surcharges require their own fee schedule. Enter the VAT rate billed on the business fees.</p>
+<h2>Assumptions and rate sources</h2>
+<ul class="source-list">
+<li><a href="https://www.ebay.co.uk/help/selling/selling-fees/store-fees?id=4809">eBay UK business category, listing and regulatory fees</a> <span class="badge">Checked 2026-12-12</span></li>
+<li><a href="https://www.ebay.co.uk/sellercentre/selling/start-selling/fees?targetgroup=C2C">UK private seller rules</a> <span class="badge">Checked 2026-12-12</span></li>
+</ul>
+<h2>Related calculators</h2>
+<p><a href="../ebay-fee/index.html">Estimate US eBay fees</a> · <a href="../etsy-uk-seller-fee-calculator/index.html">Calculate Etsy UK fees</a></p>
+</main>
+<footer><div class="wrap" id="site-footer"></div></footer>
+<script src="../../assets/rates.js"></script>
+<script src="../../assets/common.js"></script>
+</body>
+</html>

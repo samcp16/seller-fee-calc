@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy vs eBay Fee Calculator | SellerFeeCalc</title>
+<meta name="description" content="Compare your profit on the same US order, including postage, payment fees and Etsy Offsite Ads.">
+<link rel="canonical" href="https://samcp16.github.io/seller-fee-calc/tools/etsy-vs-ebay-fee-calculator/">
+<link rel="stylesheet" href="../../assets/styles.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Etsy vs eBay Fee Calculator",
+    "url": "https://samcp16.github.io/seller-fee-calc/tools/etsy-vs-ebay-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "Compare your profit on the same US order, including postage, payment fees and Etsy Offsite Ads.",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Tools",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Etsy vs eBay Fee Calculator",
+        "item": "https://samcp16.github.io/seller-fee-calc/tools/etsy-vs-ebay-fee-calculator/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body data-root="../../" data-tool="etsy-vs-ebay-fee-calculator">
+<header><div class="wrap" id="site-header"></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Tools</a> / <span aria-current="page">Etsy vs eBay Fee Calculator</span></nav>
+<h1>Etsy vs eBay Fee Calculator</h1>
+<p class="lede">Compare your profit on the same US order, including postage, payment fees and Etsy Offsite Ads. Free to use.</p>
+<a class="action" href="#calc-form">Compare Etsy and eBay</a>
+<section class="calculator" aria-label="Calculator">
+<form id="calc-form">
+<div class="form-grid">
+<div class="field"><label for="f-price">Item price (USD)</label><input id="f-price" data-field="price" type="number" value="30" step="0.01" min="0" required></div>
+<div class="field"><label for="f-shipping">Shipping charged (USD)</label><input id="f-shipping" data-field="shipping" type="number" value="5" step="0.01" min="0" required></div>
+<div class="field"><label for="f-postage">Actual postage (USD)</label><input id="f-postage" data-field="postage" type="number" value="4" step="0.01" min="0" required></div>
+<div class="field"><label for="f-cogs">Item cost (USD)</label><input id="f-cogs" data-field="cogs" type="number" value="8" step="0.01" min="0" required></div><div class="field"><label for="f-buyerTax">Marketplace-collected sales tax (USD)</label><input id="f-buyerTax" data-field="buyerTax" type="number" value="0" step="0.01" min="0" required></div><div class="field"><label for="f-ads">Etsy Offsite Ads</label><select id="f-ads" data-field="ads"><option value="none">No attributed sale</option><option value="standard">15% attributed sale</option><option value="discounted">12% attributed sale</option></select></div><div class="field checkbox"><input id="f-insertion" data-field="insertion" type="checkbox"><label for="f-insertion">Apply eBay insertion fee</label></div>
+</div>
+<details class="overrides"><summary>Adjust fee assumptions</summary><div class="form-grid"><div class="field"><label for="o-ebay.fvRateGeneral">eBay first-band rate (decimal)</label><input id="o-ebay.fvRateGeneral" type="number" min="0" step="any" data-override="ebay.fvRateGeneral" placeholder="0.136"></div>
+<div class="field"><label for="o-ebay.insertFee">eBay insertion fee (USD)</label><input id="o-ebay.insertFee" type="number" min="0" step="any" data-override="ebay.insertFee" placeholder="0.35"></div></div></details>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+</section>
+<h2>When an Etsy ad changes the winner</h2>
+<p><strong>Worked example.</strong> Sell a $30 item, collect $5 shipping, pay $4 postage and spend $8 on the item. With no sales tax or ads, Etsy charges $3.78 and leaves $19.22. eBay charges $5.16 and leaves $17.84. A 15% Etsy Offsite Ads charge adds $5.25, bringing Etsy profit down to $13.97.</p>
+<p>One US item per order. Etsy transaction and Offsite Ads fees include shipping. Etsy Payments and eBay final value fees also include any buyer tax entered here. eBay uses the no-Store rate for most categories, 13.6% through $7,500 and 2.35% above that, plus $0.30 up to $10 or $0.40 above $10. Use your category schedule for exceptions. Promoted Listings and cross-border fees are excluded.</p>
+<h2>Assumptions and rate sources</h2>
+<ul class="source-list">
+<li><a href="https://help.etsy.com/hc/en-us/articles/115014483627">Etsy listing and transaction fees</a> <span class="badge">Checked 2026-12-12</span></li>
+<li><a href="https://www.etsy.com/uk/legal/etsy-payments/">Etsy Payments by bank country</a> <span class="badge">Checked 2026-12-12</span></li>
+<li><a href="https://www.etsy.com/uk/legal/fees/">Etsy Offsite Ads terms</a> <span class="badge">Checked 2026-12-12</span></li>
+<li><a href="https://www.ebay.com/help/selling/fees/selling-fees?id=4822">eBay US category tiers and order fees</a> <span class="badge">Checked 2026-12-12</span></li>
+</ul>
+<h2>Related calculators</h2>
+<p><a href="../etsy-fee/index.html">Estimate US Etsy fees</a> · <a href="../ebay-fee/index.html">Estimate US eBay fees</a> · <a href="../etsy-uk-seller-fee-calculator/index.html">Calculate Etsy UK fees</a></p>
+</main>
+<footer><div class="wrap" id="site-footer"></div></footer>
+<script src="../../assets/rates.js"></script>
+<script src="../../assets/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon FBA vs Etsy Fee Calculator | SellerFeeCalc</title>
+<meta name="description" content="See how Amazon fulfillment, storage and selling-plan costs compare with shipping your own Etsy orders.">
+<link rel="canonical" href="https://samcp16.github.io/seller-fee-calc/tools/amazon-fba-vs-etsy-fee-calculator/">
+<link rel="stylesheet" href="../../assets/styles.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Amazon FBA vs Etsy Fee Calculator",
+    "url": "https://samcp16.github.io/seller-fee-calc/tools/amazon-fba-vs-etsy-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "description": "See how Amazon fulfillment, storage and selling-plan costs compare with shipping your own Etsy orders.",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Tools",
+        "item": "https://samcp16.github.io/seller-fee-calc/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Amazon FBA vs Etsy Fee Calculator",
+        "item": "https://samcp16.github.io/seller-fee-calc/tools/amazon-fba-vs-etsy-fee-calculator/"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body data-root="../../" data-tool="amazon-fba-vs-etsy-fee-calculator">
+<header><div class="wrap" id="site-header"></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Tools</a> / <span aria-current="page">Amazon FBA vs Etsy Fee Calculator</span></nav>
+<h1>Amazon FBA vs Etsy Fee Calculator</h1>
+<p class="lede">See how Amazon fulfillment, storage and selling-plan costs compare with shipping your own Etsy orders. Free to use.</p>
+<a class="action" href="#calc-form">Compare profit per unit</a>
+<section class="calculator" aria-label="Calculator">
+<form id="calc-form">
+<div class="form-grid">
+<div class="field"><label for="f-price">Item price (USD)</label><input id="f-price" data-field="price" type="number" value="30" step="0.01" min="0" required></div>
+<div class="field"><label for="f-shipping">Shipping charged (USD)</label><input id="f-shipping" data-field="shipping" type="number" value="5" step="0.01" min="0" required></div>
+<div class="field"><label for="f-postage">Actual postage (USD)</label><input id="f-postage" data-field="postage" type="number" value="4" step="0.01" min="0" required></div>
+<div class="field"><label for="f-cogs">Item cost (USD)</label><input id="f-cogs" data-field="cogs" type="number" value="8" step="0.01" min="0" required></div><div class="field"><label for="f-fulfillment">Amazon fulfillment quote per unit (USD)</label><input id="f-fulfillment" data-field="fulfillment" type="number" value="4.75" step="0.01" min="0" required></div><div class="field"><label for="f-storage">Amazon storage and inbound cost per unit (USD)</label><input id="f-storage" data-field="storage" type="number" value="0.5" step="0.01" min="0" required></div><div class="field"><label for="f-plan">Amazon selling plan</label><select id="f-plan" data-field="plan"><option value="individual">Individual</option><option value="professional">Professional</option></select></div><div class="field"><label for="f-units">Amazon units sold per month</label><input id="f-units" data-field="units" type="number" value="40" step="1" min="1" required></div><div class="field"><label for="f-ads">Etsy Offsite Ads</label><select id="f-ads" data-field="ads"><option value="none">No attributed sale</option><option value="standard">15% attributed sale</option><option value="discounted">12% attributed sale</option></select></div>
+</div>
+<details class="overrides"><summary>Adjust fee assumptions</summary><div class="form-grid"><div class="field"><label for="o-fba.referralRate">Amazon referral rate (decimal)</label><input id="o-fba.referralRate" type="number" min="0" step="any" data-override="fba.referralRate" placeholder="0.15"></div>
+<div class="field"><label for="o-fbaComparison.minimum">Minimum Amazon referral fee (USD)</label><input id="o-fbaComparison.minimum" type="number" min="0" step="any" data-override="fbaComparison.minimum" placeholder="0.3"></div></div></details>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+</section>
+<h2>Price the same product under two delivery models</h2>
+<p><strong>Worked example.</strong> For a $30 item costing $8, an Individual FBA sale with a 15% referral fee, a $4.75 fulfillment quote and $0.50 in storage and inbound costs leaves $11.26. Etsy leaves $19.22 if the customer pays $5 for shipping and your label costs $4, with no ads. Switching Amazon to Professional at 40 sales spreads $39.99 across 40 units, about $1.00 each.</p>
+<p>The Amazon price assumes free buyer shipping. The Etsy shipping charge and postage fields apply to Etsy only. The Amazon fulfillment and storage figures are editable estimates. Use the SKU quote from Amazon and include inbound placement, seasonal storage and aged-inventory charges where applicable. Both sides exclude buyer taxes and returns. Confirm that your product qualifies for Etsy before comparing channels.</p>
+<h2>Assumptions and rate sources</h2>
+<ul class="source-list">
+<li><a href="https://sell.amazon.com/pricing/">Amazon selling plans and referral minimums</a> <span class="badge">Checked 2026-12-12</span></li>
+<li><a href="https://sellercentral.amazon.com/help/hub/reference/200336920">Amazon fulfillment guidance · verify your SKU quote</a> <span class="badge">Editable estimate · checked 2026-12-12</span></li>
+<li><a href="https://help.etsy.com/hc/en-us/articles/115014483627">Etsy listing and transaction fees</a> <span class="badge">Checked 2026-12-12</span></li>
+<li><a href="https://www.etsy.com/uk/legal/etsy-payments/">Etsy Payments</a> <span class="badge">Checked 2026-12-12</span></li>
+</ul>
+<h2>Related calculators</h2>
+<p><a href="../amazon-fba-fee/index.html">Estimate FBA fees</a> · <a href="../etsy-fee/index.html">Estimate US Etsy fees</a></p>
+</main>
+<footer><div class="wrap" id="site-footer"></div></footer>
+<script src="../../assets/rates.js"></script>
+<script src="../../assets/common.js"></script>
+</body>
+</html>

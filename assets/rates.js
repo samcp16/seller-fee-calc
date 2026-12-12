@@ -36,12 +36,80 @@
   var IRS_W8BEN = "https://www.irs.gov/forms-pubs/about-form-w-8ben";
   var IRS_TREATIES = "https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z";
 
+  var ETSY_UK = "https://www.etsy.com/uk/legal/fees/";
+  var ETSY_PAYMENTS = "https://www.etsy.com/uk/legal/etsy-payments/";
+  var ETSY_REGULATORY = "https://help.etsy.com/hc/en-gb/articles/1500011073202";
+  var EBAY_US = "https://www.ebay.com/help/selling/fees/selling-fees?id=4822";
+  var EBAY_UK = "https://www.ebay.co.uk/help/selling/selling-fees/store-fees?id=4809";
+  var EBAY_PRIVATE = "https://www.ebay.co.uk/sellercentre/selling/start-selling/fees?targetgroup=C2C";
+  var AMAZON = "https://sell.amazon.com/pricing/";
+  var POLAR = "https://polar.sh/resources/pricing";
+  var STRIPE = "https://stripe.com/payments/pricing";
+  var GUMROAD = "https://gumroad.com/help/article/66-gumroads-fees";
+  var KDP_TAX = "https://kdp.amazon.com/en_US/help/topic/G201274690";
+
+  function current(value, source, note, verified) {
+    return rate(value, source, note, verified, "2026-12-12");
+  }
+
   var RATES = {
+    etsyUk: {
+      payment: current(0.04, ETSY_PAYMENTS, "UK bank account processing rate."),
+      paymentFixed: current(0.20, ETSY_PAYMENTS, "UK processing fee in GBP."),
+      regulatory: current(0.0048, ETSY_REGULATORY, "UK regulatory operating fee."),
+      listingGbp: current(0.15, ETSY_UK, "Example GBP equivalent of the US$0.20 listing fee. Use your statement amount.", false),
+      adsCapGbp: current(75, ETSY_UK, "Illustrative GBP equivalent of the US$100 Offsite Ads cap. Use your exchange rate.", false)
+    },
+    etsyComparison: {
+      adsCap: current(100, ETSY_UK, "US dollar cap per attributed order.")
+    },
+    ebayUs: {
+      tier: current(7500, EBAY_US, "Most categories, no Store, first fee band per item."),
+      aboveTier: current(0.0235, EBAY_US, "Rate on the portion above $7,500.")
+    },
+    ebayOrder: {
+      cutoff: current(10, EBAY_UK, "Small-order cutoff in local currency for US and UK business defaults."),
+      small: current(0.30, EBAY_UK, "Standard small-order fee in local currency."),
+      large: current(0.40, EBAY_UK, "Standard fee above the cutoff, in local currency.")
+    },
+    ebayUk: {
+      privateFee: current(0, EBAY_PRIVATE, "Eligible domestic UK private sales outside vehicle categories."),
+      category: current(0.099, EBAY_UK, "Books, Comics & Magazines business example."),
+      regulatory: current(0.0035, EBAY_UK, "Business regulatory operating fee."),
+      listing: current(0.30, EBAY_UK, "No Shop, standard fixed-price listing fee before any VAT added on billing.")
+    },
+    fbaComparison: {
+      individual: current(0.99, AMAZON, "Individual plan per item."),
+      professional: current(39.99, AMAZON, "Monthly Professional subscription."),
+      minimum: current(0.30, AMAZON, "Common minimum referral fee. Confirm your category.", false)
+    },
+    kdpComparison: {
+      low: current(7.99, KDP_ROYALTY, "Lower example price, in the Amazon.com 50% tier."),
+      minimumPages: current(24, KDP_PRINT, "Minimum for black ink, white paper."),
+      maximumPages: current(828, KDP_PRINT, "Maximum for the modeled 8.5 × 8.5 inch trim."),
+      maxWithholding: current(0.30, KDP_TAX, "Maximum US withholding modeled.")
+    },
+    digital: {
+      polar: current(0.05, POLAR, "Starter, one-time checkout."),
+      polarFixed: current(0.50, POLAR, "Starter fixed fee."),
+      polarEarly: current(0.04, POLAR, "Eligible Early Member organizations."),
+      polarEarlyFixed: current(0.40, POLAR, "Early Member fixed fee."),
+      polarInternational: current(0.015, POLAR, "Non-US card surcharge."),
+      stripe: current(0.029, STRIPE, "Standard US online card processing."),
+      stripeFixed: current(0.30, STRIPE, "Fixed fee per payment."),
+      stripeInternational: current(0.015, STRIPE, "Non-US card surcharge."),
+      gumroad: current(0.10, GUMROAD, "Standard direct platform fee."),
+      gumroadDiscount: current(0.05, GUMROAD, "Eligible direct sales after the monthly threshold."),
+      gumroadFixed: current(0.50, GUMROAD, "Fixed direct platform fee."),
+      gumroadCard: current(0.029, GUMROAD, "Direct credit card percentage."),
+      gumroadCardFixed: current(0.30, GUMROAD, "Direct credit card fixed fee."),
+      gumroadDiscover: current(0.30, GUMROAD, "Discover includes payment processing.")
+    },
     kdp: {
       threshold: rate(9.99, KDP_ROYALTY, "Amazon.com: $9.99 and above = 60%; $9.98 and below = 50%.", true),
       royalty60: rate(0.60, KDP_ROYALTY, "60% royalty tier, Amazon.com.", true),
       royalty50: rate(0.50, KDP_ROYALTY, "50% royalty tier, Amazon.com.", true),
-      flatPageLimit: rate(110, KDP_PRINT, "Flat printing cost applies up to this page count in this model.", false),
+      flatPageLimit: rate(110, KDP_PRINT, "Flat printing cost applies up to this page count in this model.", true, "2026-12-12"),
       printLargeFlat: rate(2.84, KDP_PRINT, "Black ink, large trim, flat tier.", true),
       printRegularFlat: rate(2.30, KDP_PRINT, "Black ink, regular trim, flat tier.", true),
       printBase: rate(1.00, KDP_PRINT, "Fixed component above the flat tier.", true),
@@ -60,17 +128,17 @@
       ]
     },
     etsy: {
-      listingFee: rate(0.20, ETSY_FEES, "Per listing, charged whether or not it sells.", true),
-      transactionRate: rate(0.065, ETSY_FEES, "6.5% of total order amount including shipping.", true),
-      paymentRate: rate(0.03, ETSY_FEES, "US Etsy Payments base rate (3%); varies by bank country.", true),
-      paymentFixed: rate(0.25, ETSY_FEES, "US Etsy Payments fixed component ($0.25); varies by bank country.", true),
+      listingFee: current(0.20, ETSY_FEES, "Per listing, charged whether or not it sells."),
+      transactionRate: current(0.065, ETSY_FEES, "6.5% of total order amount including shipping."),
+      paymentRate: current(0.03, ETSY_PAYMENTS, "US Etsy Payments base rate (3%); varies by bank country."),
+      paymentFixed: current(0.25, ETSY_PAYMENTS, "US Etsy Payments fixed component ($0.25); varies by bank country."),
       offsiteRate: rate(0.15, ETSY_FEES, "Offsite Ads 15% under $10k trailing 12-month sales.", true),
       offsiteDiscountedRate: rate(0.12, ETSY_FEES, "12% at or above $10k trailing sales.", true)
     },
     ebay: {
-      fvRateGeneral: rate(0.136, EBAY_FEES, "Standard category final value fee (13.6% up to $7,500, no Store).", true),
+      fvRateGeneral: current(0.136, EBAY_US, "Standard category final value fee (13.6% up to $7,500, no Store)."),
       perOrderFee: rate(0.40, EBAY_FEES, "$0.40 per order over $10 ($0.30 for orders $10 or less).", true),
-      insertFee: rate(0.35, EBAY_FEES, "Insertion fee after monthly zero-insertion quota.", false),
+      insertFee: current(0.35, EBAY_US, "Insertion fee after monthly zero-insertion quota."),
       internationalRate: rate(0.0165, EBAY_FEES, "Typical international fee; check live seller region table.", false)
     },
     fba: {
@@ -104,6 +172,12 @@
   };
 
   var TOOLS = [
+    {"slug":"etsy-vs-ebay-fee-calculator","title":"Compare Etsy and eBay fees","short":"Compare Etsy and eBay fees"},
+    {"slug":"amazon-fba-vs-etsy-fee-calculator","title":"Compare Amazon FBA and Etsy profit","short":"Compare Amazon FBA and Etsy profit"},
+    {"slug":"kdp-999-vs-799-royalty-calculator","title":"Compare $9.99 and $7.99 KDP royalties","short":"Compare $9.99 and $7.99 KDP royalties"},
+    {"slug":"polar-vs-stripe-vs-gumroad-fee-calculator","title":"Compare Polar, Stripe and Gumroad fees","short":"Compare Polar, Stripe and Gumroad fees"},
+    {"slug":"etsy-uk-seller-fee-calculator","title":"Calculate Etsy UK seller fees","short":"Calculate Etsy UK seller fees"},
+    {"slug":"ebay-uk-seller-fee-calculator","title":"Calculate eBay UK seller fees","short":"Calculate eBay UK seller fees"},
     { slug: "kdp-royalty", title: "Amazon KDP Royalty Calculator", short: "Paperback royalty after printing cost." },
     { slug: "kdp-tax-withholding", title: "KDP Tax Withholding Calculator", short: "Non-US author net after W-8BEN withholding." },
     { slug: "etsy-fee", title: "Etsy Fee Calculator", short: "Net after listing, transaction and payment fees." },
@@ -399,7 +473,160 @@
     };
   }
 
+
+  function cents(value) {
+    var scaled = value * 100;
+    return Math.round(scaled + Math.abs(scaled) * Number.EPSILON) / 100;
+  }
+
+  function settlement(entries, raw, symbol) {
+    if (Object.values(raw).some(function (value) { return value !== null && !Number.isFinite(value); })) {
+      return fail("Enter valid amounts and fee rates.");
+    }
+    return {
+      ok: true,
+      raw: raw,
+      rows: entries.map(function (entry) {
+        return { label: entry[0], value: typeof entry[1] === "string" ? entry[1] :
+          (entry[1] < 0 ? "-" : "") + (symbol || "$") + Math.abs(entry[1]).toFixed(2), primary: !!entry[2] };
+      })
+    };
+  }
+
+  function charges(inputs) {
+    var values = {};
+    ["price", "shipping", "postage", "cogs", "buyerTax"].forEach(function (key) {
+      values[key] = inputs[key] === undefined ? 0 : num(inputs[key]);
+    });
+    values.gross = values.price + values.shipping;
+    values.cost = values.postage + values.cogs;
+    values.valid = inputs.price !== "" && Number.isFinite(values.gross + values.cost + values.buyerTax) &&
+      Object.values(values).every(function (value) { return value >= 0; });
+    return values;
+  }
+
+  function etsyOrder(gross, buyerTax, ad, uk, overrides) {
+    var listing = rateValue(uk ? "etsyUk.listingGbp" : "etsy.listingFee", overrides);
+    var transaction = cents(gross * rateValue("etsy.transactionRate", overrides));
+    var payment = cents((gross + buyerTax) * rateValue(uk ? "etsyUk.payment" : "etsy.paymentRate", overrides) +
+      rateValue(uk ? "etsyUk.paymentFixed" : "etsy.paymentFixed", overrides));
+    var regulatory = uk ? cents(gross * rateValue("etsyUk.regulatory", overrides)) : 0;
+    var ads = ad === "standard" || ad === "discounted"
+      ? cents(Math.min(gross * rateValue(ad === "standard" ? "etsy.offsiteRate" : "etsy.offsiteDiscountedRate", overrides),
+          rateValue(uk ? "etsyUk.adsCapGbp" : "etsyComparison.adsCap", overrides))) : 0;
+    return { listing: listing, transaction: transaction, payment: payment, regulatory: regulatory, ads: ads,
+      total: listing + transaction + payment + regulatory + ads };
+  }
+
+  function orderFixed(total, overrides) {
+    return rateValue(total <= rateValue("ebayOrder.cutoff", overrides) ? "ebayOrder.small" : "ebayOrder.large", overrides);
+  }
+
+  function etsyVsEbay(inputs, overrides) {
+    var order = charges(inputs);
+    if (!order.valid) return fail("Enter a valid price and non-negative costs.");
+    var etsy = etsyOrder(order.gross, order.buyerTax, inputs.ads, false, overrides);
+    var feeBase = order.gross + order.buyerTax;
+    var tier = rateValue("ebayUs.tier", overrides);
+    var ebay = cents(Math.min(feeBase, tier) * rateValue("ebay.fvRateGeneral", overrides) +
+      Math.max(0, feeBase - tier) * rateValue("ebayUs.aboveTier", overrides)) +
+      orderFixed(feeBase, overrides) + (inputs.insertion ? rateValue("ebay.insertFee", overrides) : 0);
+    var etsyNet = cents(order.gross - order.cost - etsy.total);
+    var ebayNet = cents(order.gross - order.cost - ebay);
+    return settlement([["Etsy fees", etsy.total], ["eBay fees", ebay], ["Etsy profit", etsyNet, true],
+      ["eBay profit", ebayNet, true], ["Etsy minus eBay", etsyNet - ebayNet]], { etsyNet, ebayNet });
+  }
+
+  function fbaVsEtsy(inputs, overrides) {
+    var order = charges(inputs);
+    var units = num(inputs.units);
+    var fulfillment = num(inputs.fulfillment);
+    var storage = num(inputs.storage);
+    if (!order.valid || ![fulfillment, storage].every(function (value) { return Number.isFinite(value) && value >= 0; }) ||
+        !Number.isInteger(units) || units < 1) return fail("Enter non-negative costs and a positive whole monthly unit count.");
+    var etsy = etsyOrder(order.gross, 0, inputs.ads, false, overrides);
+    var referral = cents(Math.max(order.price * rateValue("fba.referralRate", overrides), rateValue("fbaComparison.minimum", overrides)));
+    var plan = inputs.plan === "professional" ? rateValue("fbaComparison.professional", overrides) / units :
+      rateValue("fbaComparison.individual", overrides);
+    var fbaNet = cents(order.price - order.cogs - referral - fulfillment - storage - plan);
+    var etsyNet = cents(order.gross - order.cost - etsy.total);
+    return settlement([["Amazon referral fee", referral], ["Amazon plan cost per unit", plan], ["Etsy fees", etsy.total],
+      ["Amazon FBA profit", fbaNet, true], ["Etsy profit", etsyNet, true], ["FBA minus Etsy", fbaNet - etsyNet]],
+      { fbaNet, etsyNet });
+  }
+
+  function compareKdp(inputs) {
+    var pages = num(inputs.pages);
+    var taxRate = num(inputs.withholding) / 100;
+    if (!Number.isInteger(pages) || pages < rateValue("kdpComparison.minimumPages") ||
+        pages > rateValue("kdpComparison.maximumPages") || !Number.isFinite(taxRate) || taxRate < 0 ||
+        taxRate > rateValue("kdpComparison.maxWithholding")) return fail("Enter 24 to 828 whole pages and withholding from 0% to 30%.");
+    var high = kdpRoyalty({ price: rateValue("kdp.threshold"), pages: pages, trim: "large", taxRate: taxRate }).raw;
+    var low = kdpRoyalty({ price: rateValue("kdpComparison.low"), pages: pages, trim: "large", taxRate: taxRate }).raw;
+    function proceeds(result) {
+      return result.royalty >= 0 ? result.net : "Below KDP minimum price";
+    }
+    var difference = low.royalty >= 0 && high.royalty >= 0 ? high.net - low.net : "Both prices must qualify";
+    return settlement([["Print cost per copy", high.printCost], ["$9.99 tier", (high.rate * 100) + "%"],
+      ["$7.99 tier", (low.rate * 100) + "%"], ["$9.99 net per copy", proceeds(high), true],
+      ["$7.99 net per copy", proceeds(low), true], ["Net gain at $9.99", difference]],
+      { highNet: high.royalty >= 0 ? high.net : null, lowNet: low.royalty >= 0 ? low.net : null });
+  }
+
+  function compareDigital(inputs, overrides) {
+    var price = num(inputs.price);
+    if (!Number.isFinite(price) || price <= 0) return fail("Enter a sale price above zero.");
+    function get(key) { return rateValue("digital." + key, overrides); }
+    var early = inputs.polar === "early";
+    var polar = cents(price * get(early ? "polarEarly" : "polar") + get(early ? "polarEarlyFixed" : "polarFixed")) +
+      (inputs.international ? cents(price * get("polarInternational")) : 0);
+    var stripe = cents(price * (get("stripe") + (inputs.international ? get("stripeInternational") : 0)) + get("stripeFixed"));
+    var gumroad = inputs.gumroad === "discover" ? cents(price * get("gumroadDiscover")) :
+      cents(price * get(inputs.gumroad === "discount" ? "gumroadDiscount" : "gumroad") + get("gumroadFixed")) +
+      cents(price * get("gumroadCard") + get("gumroadCardFixed"));
+    var polarNet = cents(price - polar);
+    var stripeNet = cents(price - stripe);
+    var gumroadNet = cents(price - gumroad);
+    return settlement([["Polar fee", polar], ["Stripe fee", stripe], ["Gumroad fee", gumroad],
+      ["Polar net", polarNet, true], ["Stripe net", stripeNet, true], ["Gumroad net", gumroadNet, true]],
+      { polarNet, stripeNet, gumroadNet });
+  }
+
+  function etsyUk(inputs, overrides) {
+    var order = charges(inputs);
+    var vatRate = num(inputs.vat);
+    if (!order.valid || !Number.isFinite(vatRate) || vatRate < 0 || vatRate > 100) return fail("Enter valid amounts and a VAT percentage.");
+    var fees = etsyOrder(order.gross, order.buyerTax, inputs.ads, true, overrides);
+    var vat = cents(fees.total * vatRate / 100);
+    var net = cents(order.gross - order.cost - fees.total - vat);
+    return settlement([["Listing fee", fees.listing], ["Transaction fee", fees.transaction],
+      ["Etsy Payments", fees.payment], ["Regulatory operating fee", fees.regulatory], ["Offsite Ads", fees.ads],
+      ["VAT on fees", vat], ["Profit per sale", net, true]], { net }, "\u00a3");
+  }
+
+  function ebayUk(inputs, overrides) {
+    var order = charges(inputs);
+    var vatRate = num(inputs.vat);
+    if (!order.valid || !Number.isFinite(vatRate) || vatRate < 0 || vatRate > 100) return fail("Enter valid amounts and a VAT percentage.");
+    var business = inputs.seller === "business";
+    var feeBase = order.gross + order.buyerTax;
+    var finalValue = business ? cents(feeBase * rateValue("ebayUk.category", overrides)) + orderFixed(feeBase, overrides)
+      : rateValue("ebayUk.privateFee", overrides);
+    var regulatory = business ? cents(feeBase * rateValue("ebayUk.regulatory", overrides)) : 0;
+    var listing = business && inputs.insertion ? rateValue("ebayUk.listing", overrides) : 0;
+    var vat = business ? cents((finalValue + regulatory + listing) * vatRate / 100) : 0;
+    var net = cents(order.gross - order.cost - finalValue - regulatory - listing - vat);
+    return settlement([["Final value and per-order fee", finalValue], ["Regulatory operating fee", regulatory],
+      ["Listing fee", listing], ["VAT on fees", vat], ["Profit per sale", net, true]], { net }, "\u00a3");
+  }
+
   var CALCULATORS = {
+    "etsy-vs-ebay-fee-calculator": etsyVsEbay,
+    "amazon-fba-vs-etsy-fee-calculator": fbaVsEtsy,
+    "kdp-999-vs-799-royalty-calculator": compareKdp,
+    "polar-vs-stripe-vs-gumroad-fee-calculator": compareDigital,
+    "etsy-uk-seller-fee-calculator": etsyUk,
+    "ebay-uk-seller-fee-calculator": ebayUk,
     "kdp-royalty": kdpRoyalty,
     "kdp-tax-withholding": kdpTaxWithholding,
     "etsy-fee": etsyFee,

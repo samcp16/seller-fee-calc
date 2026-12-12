@@ -11,7 +11,7 @@
 [
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
     "name": "eBay Final Value Fee Calculator",
     "url": "https://samcp16.github.io/seller-fee-calc/tools/ebay-fee/",
     "applicationCategory": "FinanceApplication",
@@ -31,18 +31,12 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
-        "item": "https://samcp16.github.io/seller-fee-calc/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
         "name": "Tools",
         "item": "https://samcp16.github.io/seller-fee-calc/"
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 2,
         "name": "eBay Final Value Fee Calculator",
         "item": "https://samcp16.github.io/seller-fee-calc/tools/ebay-fee/"
       }
@@ -54,9 +48,10 @@
 <body data-root="../../" data-tool="ebay-fee">
 <header><div class="wrap" id="site-header"></div></header>
 <main class="wrap">
-<div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html">Tools</a> / eBay Final Value Fee Calculator</div>
+<div class="breadcrumbs"><a href="../../index.html">Tools</a> / eBay Final Value Fee Calculator</div>
 <h1>eBay Final Value Fee Calculator</h1>
-<p class="lede">Separate eBay final value percentage fees from per-order and insertion fees.</p>
+<p class="lede">Separate eBay final value percentage fees from per-order and insertion fees. Free to use.</p>
+<a class="action" href="#calc-form">Calculate my eBay fees</a>
 <section class="calculator" aria-label="Calculator">
 <form id="calc-form">
 <div class="form-grid">
@@ -87,6 +82,7 @@ net = price - shipping - fees</pre>
 <div class="faq-item"><h3 class="faq-q">Is the final value fee a single rate?</h3><p class="faq-a">No. eBay publishes category-specific tables. Use the override field to enter your category rate.</p></div><div class="faq-item"><h3 class="faq-q">Do I pay insertion fees on every listing?</h3><p class="faq-a">It depends on your store subscription and listing allowances. Check your account.</p></div><div class="faq-item"><h3 class="faq-q">Is shipping included in the fee base?</h3><p class="faq-a">Often yes for the final value fee. Verify against your category rules.</p></div><div class="faq-item"><h3 class="faq-q">Why is this marked unverified?</h3><p class="faq-a">Because the exact rate depends on category and account, this tool marks the default as editable instead of presenting it as fact.</p></div>
 <h2>Related calculators</h2>
 <p><a href="../etsy-fee/index.html">Etsy Fee Calculator</a> · <a href="../pod-margin/index.html">Print on Demand Margin Calculator</a> · <a href="../amazon-fba-fee/index.html">Amazon FBA Fee Calculator</a></p>
+<p><a href="../etsy-vs-ebay-fee-calculator/index.html">Compare Etsy and eBay fees</a> ? <a href="../ebay-uk-seller-fee-calculator/index.html">Calculate eBay UK seller fees</a></p>
 </main>
 <footer><div class="wrap" id="site-footer"></div></footer>
 <script src="../../assets/rates.js"></script>

@@ -11,7 +11,7 @@
 [
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
     "name": "Amazon KDP Royalty Calculator for Paperbacks",
     "url": "https://samcp16.github.io/seller-fee-calc/tools/kdp-royalty/",
     "applicationCategory": "FinanceApplication",
@@ -31,18 +31,12 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Home",
-        "item": "https://samcp16.github.io/seller-fee-calc/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
         "name": "Tools",
         "item": "https://samcp16.github.io/seller-fee-calc/"
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 2,
         "name": "Amazon KDP Royalty Calculator for Paperbacks",
         "item": "https://samcp16.github.io/seller-fee-calc/tools/kdp-royalty/"
       }
@@ -54,9 +48,10 @@
 <body data-root="../../" data-tool="kdp-royalty">
 <header><div class="wrap" id="site-header"></div></header>
 <main class="wrap">
-<div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../index.html">Tools</a> / Amazon KDP Royalty Calculator for Paperbacks</div>
+<div class="breadcrumbs"><a href="../../index.html">Tools</a> / Amazon KDP Royalty Calculator for Paperbacks</div>
 <h1>Amazon KDP Royalty Calculator for Paperbacks</h1>
-<p class="lede">Calculate paperback royalty after printing cost and withholding tax, with the 8.5×8.5 large trim rule applied.</p>
+<p class="lede">Calculate paperback royalty after printing cost and withholding tax, with the 8.5×8.5 large trim rule applied. Free to use.</p>
+<a class="action" href="#calc-form">Calculate my royalty</a>
 <section class="calculator" aria-label="Calculator">
 <form id="calc-form">
 <div class="form-grid">
@@ -92,6 +87,7 @@ net = royalty * (1 - withholdingRate)</pre>
 <div class="faq-item"><h3 class="faq-q">Why does $9.99 beat $9.98?</h3><p class="faq-a">Amazon.com sets the 60% tier at $9.99 and above. At $9.98 the royalty rate is 50%, so the extra cent usually increases net income despite the higher price.</p></div><div class="faq-item"><h3 class="faq-q">Does trim size change my printing cost?</h3><p class="faq-a">Yes. In the flat tier large trim black ink costs $2.84 versus $2.30 for regular trim. Above the tier the per-page rate is $0.017 versus $0.012.</p></div><div class="faq-item"><h3 class="faq-q">What withholding rate should I use?</h3><p class="faq-a">Use 30% if your tax residence has no US treaty, for example Macau or Hong Kong. Treaty rates require a valid W-8BEN and vary by country.</p></div><div class="faq-item"><h3 class="faq-q">Does discounting change the royalty?</h3><p class="faq-a">No. KDP calculates royalty from your list price, not a promotional discounted price.</p></div>
 <h2>Related calculators</h2>
 <p><a href="../kdp-tax-withholding/index.html">KDP Tax Withholding Calculator</a> · <a href="../pricing-margin/index.html">Product Pricing Calculator</a></p>
+<p><a href="../kdp-999-vs-799-royalty-calculator/index.html">Compare $9.99 and $7.99 KDP royalties</a></p>
 </main>
 <footer><div class="wrap" id="site-footer"></div></footer>
 <script src="../../assets/rates.js"></script>

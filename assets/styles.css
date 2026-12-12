@@ -144,3 +144,24 @@ ul, ol { line-height: 1.65; padding-left: 20px; }
 footer { border-top: 1px solid var(--line); padding: 20px 0 30px; font-size: 0.84rem; color: var(--muted); }
 footer p { margin: 4px 0; }
 .footer-links a { margin: 0; }
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+#calc-form, #calculators { scroll-margin-top: 84px; }
+.footer-links a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 639px) {
+  header { position: static; }
+  main { padding-top: 16px; }
+  .breadcrumbs { margin-bottom: 8px; }
+  .lede { margin: 8px 0 12px; }
+  .calculator { margin-top: 12px; padding: 12px; }
+  #calc-form, #calculators { scroll-margin-top: 10px; }
+}
